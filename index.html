@@ -64,13 +64,14 @@ function exportCSV(type){let rows=[],name=type+'.csv';if(type==='orders'){rows=[
 renderAll();
 // Reliable delegated click handling for all drill-down elements (works for nested text inside cards/rows too).
 document.addEventListener('click',function(ev){
- const el=ev.target.closest('.detail-row[onclick]');
+ const el=ev.target.closest('[onclick*="openDetail"]');
  if(!el)return;
  const raw=el.getAttribute('onclick')||'';
  const match=raw.match(/openDetail\('([^']+)'\s*,\s*'?([^')]+)'?\)/);
  if(!match)return;
  ev.preventDefault();
  ev.stopImmediatePropagation();
- openDetail(match[1],match[2]);
+ try{openDetail(match[1],match[2]);}
+ catch(err){console.error('ProCost detail view error:',err);alert('Unable to open details. Please refresh the page and try again.');}
 },true);
 </script></body></html>
