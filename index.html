@@ -114,7 +114,9 @@ function closeDetail(){document.getElementById('detailModal').classList.remove('
 function openDetail(type,key){
  let title='',items=[];const add=(k,v)=>items.push([k,v]);
  if(type==='summary'){
-const totalQty=production.reduce((s,p)=>s+p.qty,0),totalCost=orders.reduce((s,o)=>s+o.cost,0),totalValue=orders.reduce((s,o)=>s+o.qty*o.price,0),totalProfit=orders.reduce((s,o)=>s+(o.qty*o.price-o.estimate),0);
+ const metricMap={orders:'orders',production:'production',profit:'profit'};
+ if(metricMap[key]){showMetricDetails(metricMap[key]);return;}
+ const totalQty=production.reduce((s,p)=>s+p.qty,0),totalCost=orders.reduce((s,o)=>s+o.cost,0),totalValue=orders.reduce((s,o)=>s+o.qty*o.price,0),totalProfit=orders.reduce((s,o)=>s+(o.qty*o.price-o.estimate),0);
 title=({orders:'Order value summary',cost:'Production cost summary',production:'Production quantity summary',profit:'Estimated profit summary'})[key]||'Dashboard summary';
 add('Total orders',orders.length);
 if(key==='orders'){add('Total order value',money(totalValue));add('Total ordered quantity',orders.reduce((s,o)=>s+o.qty,0).toLocaleString('en-IN')+' units')}
